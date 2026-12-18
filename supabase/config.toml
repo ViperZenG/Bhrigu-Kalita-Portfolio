@@ -1,0 +1,10 @@
+project_id = "portfolio-backend"
+
+[functions.contact]
+verify_jwt = false
+
+[functions.visit]
+verify_jwt = false
+
+[functions.admin-dashboard]
+verify_jwt = false
