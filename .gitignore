@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+supabase/.temp/
+.supabase/
+.DS_Store
+Thumbs.db
+*.log
