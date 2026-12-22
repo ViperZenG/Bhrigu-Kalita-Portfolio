@@ -24,18 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage static site
+        run: |
+          mkdir -p site
+          cp index.html account.html admin.html style.css script.js account.js admin.js supabase-client.js supabase-config.js site/
+          cp -R images site/images
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            account.html
-            admin.html
-            style.css
-            script.js
-            account.js
-            admin.js
-            supabase-client.js
-            supabase-config.js
-            images/
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
