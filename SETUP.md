@@ -75,6 +75,6 @@ Opening `account.html` as `file:///...` cannot make API requests or load browser
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/account.html`. For production, push the site to GitHub and enable GitHub Pages for the intended branch/folder. Verify that `supabase-config.js` contains the correct project URL/key, confirm signup email redirects, and test a contact submission before sharing the site.
+Then open `http://localhost:8000/account.html`. For production, push the site to GitHub, then set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` publishes the static site whenever `main` is updated. Verify that `supabase-config.js` contains the correct project URL/key, confirm signup email redirects, and test a contact submission before sharing the site.
 
 If you previously created users in the removed PHP/MySQL backend, those accounts are not automatically transferred to Supabase. Users need to register again unless you arrange a secure, one-time data migration.
