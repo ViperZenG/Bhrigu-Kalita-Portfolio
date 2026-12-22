@@ -58,6 +58,7 @@ async function loadProfile(user) {
 
 showLoginButton.addEventListener("click", () => setFormMode("login"));
 showRegisterButton.addEventListener("click", () => setFormMode("register"));
+setFormMode("register");
 
 async function submitAuthForm(form, action) {
     const submitButton = form.querySelector('button[type="submit"]');
@@ -148,7 +149,7 @@ if (!isSupabaseConfigured() || !supabase) {
             if (data.session?.user) {
                 return loadProfile(data.session.user);
             }
-            accountStatus.textContent = "Sign in or create a user account.";
+            accountStatus.textContent = "Create an account below, or choose Sign in.";
         })
         .catch(showServiceError);
 }
