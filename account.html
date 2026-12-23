@@ -49,9 +49,13 @@
             </div>
 
             <section class="account-profile" id="account-profile" hidden aria-labelledby="profile-title">
+                <p class="account-dashboard-label">USER DASHBOARD</p>
                 <h2 id="profile-title"></h2>
-                <p id="profile-email"></p>
-                <p id="profile-role"></p>
+                <div class="account-profile-details">
+                    <p><span>Email</span><strong id="profile-email"></strong></p>
+                    <p><span>Account</span><strong id="profile-role"></strong></p>
+                    <p><span>Member since</span><strong id="profile-created"></strong></p>
+                </div>
                 <a class="text-link admin-dashboard-link" id="admin-dashboard-link" href="admin.html" hidden>Open admin dashboard <span aria-hidden="true">↗</span></a>
                 <button class="button button-dark" id="logout-button" type="button">Sign out <span aria-hidden="true">↗</span></button>
             </section>

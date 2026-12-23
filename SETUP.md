@@ -67,6 +67,20 @@ Contact messages are written to the database before email is attempted. If Resen
 
 Do not grant admin to an account unless you control its email address. Admins can read the registered-user list and all contact messages.
 
+If an existing user can authenticate but sees “database profile is missing,” run this repair query in the Supabase SQL Editor. It creates profiles only for Auth users that do not already have one and does not change existing roles:
+
+```sql
+INSERT INTO public.profiles (id, email, full_name, last_login_at)
+SELECT
+    id,
+    email,
+    left(COALESCE(raw_user_meta_data ->> 'name', ''), 120),
+    last_sign_in_at
+FROM auth.users
+WHERE email IS NOT NULL
+ON CONFLICT (id) DO NOTHING;
+```
+
 ## 4. Test locally and publish
 
 Opening `account.html` as `file:///...` cannot make API requests or load browser modules properly. Serve the folder over HTTP instead:

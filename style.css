@@ -219,7 +219,11 @@ h1, h2, h3, p { margin-top: 0; }
 .account-status { min-height: 18px; margin: 15px 0 0; }
 .account-profile { padding-top: 15px; }
 .account-profile h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 27px; font-weight: 400; }
-.account-profile p { margin: 5px 0; color: var(--muted); font-size: 12px; }
+.account-dashboard-label { margin: 0 0 10px; color: var(--red); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.account-profile-details { display: grid; gap: 10px; margin-top: 20px; padding: 18px; border: 1px solid var(--line); }
+.account-profile-details p { display: grid; gap: 4px; margin: 0; }
+.account-profile-details span { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.account-profile-details strong { overflow-wrap: anywhere; color: var(--ink); font-size: 12px; font-weight: 500; }
 .account-profile .admin-dashboard-link { margin-top: 15px; }
 .account-profile .button { margin-top: 22px; }
 .account-back { margin-left: auto; }

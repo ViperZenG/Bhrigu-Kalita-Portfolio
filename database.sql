@@ -55,6 +55,16 @@ CREATE TRIGGER on_auth_user_updated
     AFTER UPDATE OF email, raw_user_meta_data, last_sign_in_at ON auth.users
     FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
+INSERT INTO public.profiles (id, email, full_name, last_login_at)
+SELECT
+    id,
+    email,
+    left(COALESCE(raw_user_meta_data ->> 'name', ''), 120),
+    last_sign_in_at
+FROM auth.users
+WHERE email IS NOT NULL
+ON CONFLICT (id) DO NOTHING;
+
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS boolean
 LANGUAGE sql

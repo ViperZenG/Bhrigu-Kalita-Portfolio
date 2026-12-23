@@ -17,9 +17,11 @@ function showProfile(user, profile) {
     document.querySelector("#profile-title").textContent = `Welcome, ${name}`;
     document.querySelector("#profile-email").textContent = user.email || "";
     document.querySelector("#profile-role").textContent =
-        profile?.role === "admin" ? "Administrator account" : "Registered user account";
+        profile?.role === "admin" ? "Administrator" : "Registered member";
+    document.querySelector("#profile-created").textContent = user.created_at
+        ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(user.created_at))
+        : "Available after profile sync";
     adminDashboardLink.hidden = profile?.role !== "admin";
-    accountStatus.textContent = "";
 }
 
 function showForms() {
@@ -42,18 +44,39 @@ function showServiceError(error) {
 }
 
 async function loadProfile(user) {
-    const { data, error } = await supabase
-        .from("profiles")
-        .select("full_name, role")
-        .eq("id", user.id)
-        .single();
-
-    if (error) {
-        throw new Error(`Could not load your profile: ${error.message}`);
+    let result;
+    try {
+        result = await supabase
+            .from("profiles")
+            .select("full_name, role")
+            .eq("id", user.id)
+            .maybeSingle();
+    } catch (error) {
+        console.error("Profile lookup failed after authentication:", error);
+        showProfile(user, null);
+        accountStatus.textContent =
+            "You’re signed in, but profile details could not be reached. Your dashboard is available; please try refreshing.";
+        return null;
     }
 
-    showProfile(user, data);
-    return data;
+    if (result.error) {
+        console.error("Profile lookup failed after authentication:", result.error);
+        showProfile(user, null);
+        accountStatus.textContent =
+            "You’re signed in, but profile details could not be loaded. Your dashboard is available; please try refreshing.";
+        return null;
+    }
+
+    if (!result.data) {
+        showProfile(user, null);
+        accountStatus.textContent =
+            "You’re signed in, but your database profile is missing. Ask the site owner to run the profile repair query in SETUP.md.";
+        return null;
+    }
+
+    showProfile(user, result.data);
+    accountStatus.textContent = "";
+    return result.data;
 }
 
 showLoginButton.addEventListener("click", () => setFormMode("login"));
